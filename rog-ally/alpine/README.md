@@ -1,3 +1,8 @@
+# LEGACY — Alpine dev-host netboot notes (not the PlayOS image)
+
+> Historical reference only. PlayOS images are built with Buildroot in
+> `playos-refdistro`; do not add new Alpine/apk/OpenRC instructions here.
+
 # ROG Ally — Alpine Netboot Bring-Up
 
 This directory documents the Alpine Linux netboot (PXE) path for the ROG Ally.

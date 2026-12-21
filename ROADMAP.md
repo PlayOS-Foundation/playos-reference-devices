@@ -1,83 +1,39 @@
-# PlayOS Reference Devices — Roadmap
+# PlayOS Reference Devices — Device Notes and Profiles
 
-Device bring-up tracking for `playos-reference-devices`, the repository
-of per-device profiles, setup scripts, and porting kits.
+Per-device operational notes, `device-profile.toml` metadata and validation
+evidence. The OS image is built by `playos-refdistro` (Buildroot).
 
-Each device has its own subdirectory with:
-- `device-profile.toml` — per RFC-0006
-- `setup.sh` / `build.sh` — bring-up automation
-- `session/` — compositor + shell launch scripts
-- `README.md` — bring-up guide and Stage 1 checklist
-
----
-
-## ✅ ROG Ally (primary reference)
-
-**Status:** Stage 1 core verified
-**Spec:** [`12-device-model-and-porting/12-rog-ally-reference.md`](https://github.com/PlayOS-Foundation/playos-spec/blob/main/book/src/12-device-model-and-porting/12-rog-ally-reference.md)
+## ROG Ally (primary runtime device)
 
 | Item | Status |
 |---|---|
-| `setup.sh` — packages, seatd, groups | ✅ |
-| `build.sh` — compositor + shell + samples | ✅ |
-| Alpine netboot ISO build (`playos-refdistro`) | ✅ |
-| Compositor takes display from TTY | ✅ |
-| Raylib shell appears as Wayland client | ✅ |
-| Gamepad navigates shell (D-Pad, A, B) | ✅ |
-| Analog stick movement (15% deadzone) | ✅ |
-| Samples pre-loaded on boot | ✅ |
-| GPU: AMD Radeon 780M (not llvmpipe) | ✅ |
-| Armoury button → Home | ⬜ blocked on evtest |
-| Launch Hello PlayOS → return to shell | ✅ |
+| Buildroot dev + production targets (`playos-refdistro`) | ✅ |
+| Device profile metadata (`device-profile.toml`) | ✅ |
+| Dev companion loop (deploy/bench/profile/screenshot) | ✅ |
+| Compositor DRM/KMS + Raylib shell + games on device | ✅ validated |
+| Profile deployed to image and read at runtime | ⬜ not wired |
+| RFC-0006 JSON schema in `playos-spec/schemas/` | ⬜ pending |
 
-### Device profile
-- [x] `device-profile.toml` with real evdev codes from xpad driver
-- [ ] Profile deployed to ISO at `/etc/playos/device-profiles/rog-ally.toml`
+Legacy Alpine netboot notes remain under `rog-ally/alpine/` for history only.
 
-### Hardware quirks
-- [ ] Armoury button evdev code (may be on separate input device from gamepad)
-- [ ] Command Center button mapping → QuickSettings
-- [ ] Touchscreen calibration
-- [ ] Built-in controller gyro (future)
-
----
-
----
-
-## ✅ ASUS Ultrabook (NVIDIA reference)
-
-**Status:** Stage 1 bring-up in progress
-**Spec:** `device-profile.toml` in `asus-ultrabook/`
+## Generic Desktop / VM
 
 | Item | Status |
 |---|---|
-| Alpine netboot ISO with NVIDIA firmware | ✅ |
-| PXE boot succeeds | ✅ |
-| nouveau KMS initializes display | ✅ |
-| Compositor takes display via DRM | ✅ |
-| Raylib shell appears | ✅ |
-| Keyboard navigates shell | ⬜ |
-| Samples launch and return | ⬜ |
-| GPU: NVIDIA (nouveau) — not llvmpipe | ⬜ verify |
+| `device-profile.toml` (keyboard+mouse) | ✅ |
+| QEMU/OVMF image target (`playos_qemu_x86_64_defconfig`) | ✅ CI/development target |
+| Physical desktop hardware validation | ⬜ not validated |
 
----
-
-## 📋 Generic Desktop / VM
-
-**Status:** Planned — profile created, untested
+## ASUS Ultrabook (NVIDIA dGPU)
 
 | Item | Status |
 |---|---|
 | `device-profile.toml` | ✅ |
-| Keyboard-only mode (no controller) | ⬜ |
-| Multi-GPU (AMD/NVIDIA/Intel/virtio) | ✅ build support |
+| Intel PC target build (`playos_intel_pc_defconfig`) | builds in CI |
+| Device bring-up and validation | ⬜ not validated |
 
+## Profile format
 
----
-
-## Architecture reference
-
-Per-device profiles follow RFC-0006:
-[`rfcs/0006-device-profile-format.md`](https://github.com/PlayOS-Foundation/playos-spec/blob/main/rfcs/0006-device-profile-format.md)
-
-Schema: [`schemas/device-profile.schema.json`](https://github.com/PlayOS-Foundation/playos-spec/blob/main/schemas/device-profile.schema.json)
+Device profiles follow RFC-0006 (TOML, `[device]` / `[input]` / `[display]` /
+`[capabilities]`). The schema `playos-spec/schemas/device-profile.schema.json`
+is still to be added to `playos-spec`.

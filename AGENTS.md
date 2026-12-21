@@ -1,29 +1,35 @@
 # AGENTS.md — playos-reference-devices
 
-> **⚠️ FIRST:** Read [`gen-context.md`](gen-context.md) before anything else to understand the full PlayOS platform context.
+**FIRST:** read [`gen-context.md`](gen-context.md) for the current platform context.
 
 ## Purpose
 
-This repository contains operational hardware bring-up material. The device model is specified in `playos-spec`.
+Operational hardware notes, per-device profiles and validation checklists for
+PlayOS devices and SDK targets. The PlayOS OS is specified in `playos-spec` and
+built with Buildroot by `playos-refdistro`.
 
 ## Rules
 
-1. **Spec first.** Follow device schemas and ADR-0004.
-2. **Alpine reference path.** New Runtime Device instructions use Alpine, apk, musl, and OpenRC.
-3. **Keep the image elsewhere.** ISO, APK repository, initramfs, and boot policy belong in `playos-refdistro`.
+1. **Spec first.** Device contracts follow `playos-spec`; profile format is
+   RFC-0006 TOML (`device-profile.toml`).
+2. **Buildroot is the reference OS.** Images come from `playos-refdistro`
+   (Buildroot, musl, static `playos-init`, kernel 6.12.x, wlroots, Raylib).
+3. **Legacy Alpine material is retired.** Do not add new Alpine/apk/OpenRC
+   instructions; `rog-ally/alpine/`, `packages.x86_64`, `setup.sh`, `build.sh`
+   and `session/` are historical reference only.
 4. **One device folder per device.**
-5. **Capabilities, not assumptions.** Declare touch, battery, brightness, vendor buttons, refresh modes, and other features.
-6. **Reproducible evidence.** Record kernel, Mesa, firmware, wlroots, image digest, and results.
-7. **Keep the kit current.** Retired distro-specific files remain recoverable from Git history; the active tree contains only supported device integration.
+5. **Capabilities, not assumptions.** Profiles declare touch, battery,
+   brightness, vendor buttons, refresh modes and other optional hardware.
+6. **Profiles are metadata today.** Device profiles are not yet read by the
+   runtime or image build; update the profile and the runtime-wiring status
+   separately. The RFC-0006 JSON schema is still pending in `playos-spec`.
+7. **Reproducible evidence.** Record image version/tag, kernel/Mesa/firmware
+   versions and validation results.
 8. **No secrets or personal paths.**
 
 ## Device checklist
 
-Each Runtime Device should provide:
+Each Runtime Device folder should contain:
 
-- `README.md`;
-- Alpine package inventory;
-- setup and build scripts;
-- device profile;
-- direct session launcher;
-- vertical-slice and extended validation gates.
+- `README.md` — hardware notes, build target and validation gates;
+- `device-profile.toml` — RFC-0006 input/display/capabilities metadata.

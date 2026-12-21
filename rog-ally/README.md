@@ -1,51 +1,45 @@
-# ROG Ally — Alpine PlayOS Bring-Up Kit
+# ASUS ROG Ally — PlayOS Reference Device
 
-The ASUS ROG Ally is the primary PlayOS Runtime Device and the first hardware target for the Alpine reference OS.
+Primary PlayOS Runtime Device: AMD Ryzen Z1 Extreme (Radeon 780M), 1920×1080
+120 Hz panel, xpad-compatible controller, touchscreen, Armoury Crate / Command
+Center buttons, battery/thermal/backlight controls.
 
-The authoritative path is to boot an image from [`playos-refdistro`](https://github.com/PlayOS-Foundation/playos-refdistro). This kit also supports a faster development loop on Alpine installed directly on the device.
+## OS build path
 
-## Two bring-up paths
-
-- Alpine Linux 3.24 x86_64 on the Ally for development-host bring-up, or a PlayOS Alpine image.
-- Community repository enabled.
-- The PlayOS repositories checked out as siblings.
-- A TTY outside another graphical session for direct DRM/KMS testing.
-
-## Files
-
-| File | Purpose |
-|---|---|
-| `packages.x86_64` | Alpine runtime and build dependencies |
-| `setup.sh` | Install APKs, enable seatd, and configure groups |
-| `build.sh` | Build compositor, shell, and samples against musl |
-| `session/playos-session.sh` | Direct development launcher |
-| `device-profile.toml` | ROG Ally device profile |
-| `alpine/` | Alpine netboot build documentation and configs |
-
-## Quick start (Alpine native)
+The authoritative PlayOS image comes from
+[`playos-refdistro`](https://github.com/PlayOS-Foundation/playos-refdistro)
+(Buildroot, musl, static `playos-init`, Linux 6.12.x):
 
 ```sh
-cd playos-reference-devices/rog-ally
-./setup.sh
-# Log out/in after group changes.
-./build.sh
-# From a TTY:
-./session/playos-session.sh
+cd playos-refdistro
+make ally-build              # dev rootfs → output/ally
+make ally-production-build   # production rootfs → output/ally-production
+make ally-dev-usb-image      # live+installer USB image (SSH + devd)
+make ally-prod-usb-image     # production live+installer USB image
 ```
 
-## USB Gadget Serial Console (REMOVED)
+For on-device iteration use the dev companion in `playos-tools/tools/playos-dev`
+(`deploy`, `shot`, `logs`, `bench`, `profile`).
 
-The `playos-usb-gadget` service and `g_serial` kernel module support has been
-removed from the build. The ROG Ally's USB-C port is host-only — no
-device-mode/UDC — so `g_serial` never produced `ttyGS0` and the host never
-enumerated anything. It was dead code on this hardware.
+## Device profile
 
-For debugging, use SSH over WiFi (`root@<ip>`, key at `~/.ssh/id_ed25519`)
-or attach a USB keyboard + external display via dock.
+`device-profile.toml` declares the hardware contract (input nodes, display
+defaults, capabilities such as `input.touch`, `display.brightness`,
+`power.battery`, `system.overlay`). It is operational/porting metadata today —
+the runtime probes these capabilities dynamically and does not read the TOML
+yet. The RFC-0006 JSON schema is pending in `playos-spec/schemas/`.
 
-## Verify the graphics path
+## Validation gates
 
-```sh
-readlink -f /sys/class/drm/card0/device/driver
-cat /sys/kernel/debug/dri/0/name 2>/dev/null || true
-```
+- [x] Boot to shell on the Ally (Buildroot dev/prod images)
+- [x] DRM/KMS display, compositor, Raylib shell
+- [x] Controller, touch and OSK input paths
+- [x] Game launch/return, storage/per-user profiles, A/B updates
+- [x] Dev companion deploy/profile/bench/screenshot loop
+- [ ] Device profile consumed at runtime (`/etc/playos/device-profiles/`)
+
+## Legacy Alpine kit
+
+`alpine/`, `packages.x86_64`, `setup.sh`, `build.sh` and `session/` are from an
+earlier Alpine development-host bring-up path. They are not the PlayOS image
+and are kept only as historical reference; do not extend them.
