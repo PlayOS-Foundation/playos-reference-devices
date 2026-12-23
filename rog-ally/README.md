@@ -8,7 +8,7 @@ Center buttons, battery/thermal/backlight controls.
 
 The authoritative PlayOS image comes from
 [`playos-refdistro`](https://github.com/PlayOS-Foundation/playos-refdistro)
-(Buildroot, musl, static `playos-init`, Linux 6.12.x):
+(Buildroot, musl, static `playos-init`, Linux 7.4):
 
 ```sh
 cd playos-refdistro

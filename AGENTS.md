@@ -13,7 +13,7 @@ built with Buildroot by `playos-refdistro`.
 1. **Spec first.** Device contracts follow `playos-spec`; profile format is
    RFC-0006 TOML (`device-profile.toml`).
 2. **Buildroot is the reference OS.** Images come from `playos-refdistro`
-   (Buildroot, musl, static `playos-init`, kernel 6.12.x, wlroots, Raylib).
+   (Buildroot, musl, static `playos-init`, kernel 7.4, wlroots, Raylib).
 3. **Legacy Alpine material is retired.** Do not add new Alpine/apk/OpenRC
    instructions; `rog-ally/alpine/`, `packages.x86_64`, `setup.sh`, `build.sh`
    and `session/` are historical reference only.

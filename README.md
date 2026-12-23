@@ -3,7 +3,7 @@
 Operational hardware notes and per-device profiles for PlayOS devices and SDK
 targets. The PlayOS OS itself is built by
 [`playos-refdistro`](https://github.com/PlayOS-Foundation/playos-refdistro) from
-Buildroot (musl, static `playos-init`, Linux 6.12.x, wlroots compositor, Raylib
+Buildroot (musl, static `playos-init`, Linux 7.4, wlroots compositor, Raylib
 shell). This repository does not build the OS image.
 
 Device contracts are specified in [`playos-spec`](https://github.com/PlayOS-Foundation/playos-spec).

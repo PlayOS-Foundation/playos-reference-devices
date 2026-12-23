@@ -1,6 +1,6 @@
 # PlayOS Foundation — Device Context
 
-> **Updated:** 2026-12-21
+> **Updated:** 2026-12-23
 > **Motto:** Write Once. Play Anywhere. Own Everything.
 > **License:** Spec = CC-BY-4.0 | Code = MIT/Apache-2.0
 
@@ -22,7 +22,7 @@ document there before implementation.
 | Components | C99 (musl-compatible), CMake |
 | Reference OS / image build | **Buildroot** (`playos-refdistro`, pinned in `versions.lock`) |
 | Init | static `playos-init` (PID 1), A/B slots, 3-strike rollback |
-| Kernel | Linux 6.12.103 |
+| Kernel | Linux 7.4 (S84 stack: Mesa 26.3.2, linux-firmware 20261124, wlroots 0.20.2) |
 | Compositor | `playos-compositor` — wlroots 0.20, DRM/KMS, EGL/GLES2 |
 | Shell | `playos-shell` — Raylib 6.0 Wayland/GLES client, OpenXMB UI |
 | Platform API | `libplayos` C ABI v1 (`playos-platform-api`) |
