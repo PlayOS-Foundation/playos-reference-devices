@@ -1,0 +1,8 @@
+schema_version = 1
+
+[device]
+id = "fixture-missing"
+name = "Fixture Missing"
+targetType = "runtime-device"
+
+[input]

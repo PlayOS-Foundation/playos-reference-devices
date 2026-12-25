@@ -1,6 +1,6 @@
 # PlayOS Foundation — Device Context
 
-> **Updated:** 2026-12-23
+> **Updated:** 2026-12-25
 > **Motto:** Write Once. Play Anywhere. Own Everything.
 > **License:** Spec = CC-BY-4.0 | Code = MIT/Apache-2.0
 
@@ -30,7 +30,7 @@ document there before implementation.
 | Game sandbox | `playos-game` uid/gid 1001, Landlock + seccomp + `NO_NEW_PRIVS` |
 | SDK / dev tools | `playos-tools` (musl toolchain, templates, `playos-dev`) |
 | Package format | `.gpk` (signed deterministic archive); updates use `.playosb` |
-| Device profiles | TOML metadata (`device-profile.toml`), RFC-0006; not yet runtime-wired |
+| Device profiles | TOML metadata (`device-profile.toml`), v1 schema + contract (S86); not yet runtime/build-wired (S87–S89) |
 | Spec site | mdBook in `playos-spec` |
 
 ## Repository map
@@ -53,15 +53,16 @@ document there before implementation.
 
 ## Device profiles today
 
-- Format: TOML per RFC-0006 — `[device]`, `[input]`, `[display]`, `[capabilities]`.
+- Format: TOML per RFC-0006 — `schema_version = 1`, `[device]`, `[input]`, `[display]`, `[capabilities]`.
 - Location: `rog-ally/device-profile.toml`, `generic-desktop/device-profile.toml`,
   `asus-ultrabook/device-profile.toml`.
 - Role: operational/bring-up metadata and a porting contract. The runtime is
   capability-driven (it probes battery, thermal, backlight, EDID, controller,
   touch) and images are built per target defconfig, so the TOML profiles are
   **not read at runtime yet**.
-- Gap: the RFC-0006 JSON schema referenced by the profiles is not yet present
-  in `playos-spec/schemas/`.
+- Contract: `playos-spec/src/device-profiles.md` + `playos-spec/schemas/device-profile-v1.json`
+  (Sprint 86); profiles validate via `python3 tools/validate-device-profiles.py`.
+  Build export/runtime wiring remain Sprints 87–89.
 
 ## Getting PlayOS running
 

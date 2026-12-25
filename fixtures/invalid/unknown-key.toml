@@ -1,0 +1,18 @@
+schema_version = 1
+
+[device]
+id = "fixture-unknown"
+name = "Fixture Unknown"
+targetType = "runtime-device"
+mystery = true
+
+[input]
+
+[display]
+default_width = 1280
+default_height = 720
+refresh_rate = 60
+
+[capabilities]
+"input.basic" = true
+"display.info" = true

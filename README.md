@@ -22,12 +22,24 @@ Each device folder carries a `device-profile.toml` (RFC-0006, TOML) that
 declares the device's input nodes, display defaults and capability set
 (`input.touch`, `display.brightness`, `power.battery`, etc.).
 
-**Current status:** these profiles are operational/porting metadata. They are
-not consumed by `playos-init`, `playos-shell`, `playos-compositor`,
-`playos-refdistro` or the SDK at build or runtime. The running OS uses
-build-target board configs plus runtime capability probing (battery, thermal,
-backlight, EDID, controller, touch). The device-profile JSON schema referenced
-by RFC-0006 is not yet checked into `playos-spec/schemas/`.
+**Current status:** v1 contract implemented (Sprint 86): every profile carries
+`schema_version = 1` and validates against
+[`playos-spec/schemas/device-profile-v1.json`](../playos-spec/schemas/device-profile-v1.json)
+using the normative
+[`device-profiles.md`](../playos-spec/src/device-profiles.md) contract.
+
+Profiles are still **metadata only**: they are not consumed by `playos-init`,
+`playos-shell`, `playos-compositor`, `playos-refdistro` or the SDK at build or
+runtime. The running OS uses build-target board configs plus runtime capability
+probing (battery, thermal, backlight, EDID, controller, touch). Build-time export
+is Sprint 87, runtime loading is Sprint 88 and consumer migration is Sprint 89.
+
+Validate every profile (and the invalid fixtures) with:
+
+```sh
+python3 tools/validate-device-profiles.py
+python3 tools/validate-device-profiles.py --self-test
+```
 
 ## Layout
 

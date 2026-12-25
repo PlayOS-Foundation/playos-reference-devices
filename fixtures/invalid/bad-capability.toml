@@ -1,0 +1,18 @@
+schema_version = 1
+
+[device]
+id = "fixture-badcap"
+name = "Fixture Bad Capability"
+targetType = "runtime-device"
+
+[input]
+
+[display]
+default_width = 1280
+default_height = 720
+refresh_rate = 60
+
+[capabilities]
+"input.basic" = true
+"display.info" = true
+"input.teleporter" = true

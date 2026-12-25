@@ -1,0 +1,18 @@
+schema_version = 1
+
+[device]
+id = "fixture-badalias"
+name = "Fixture Bad Alias"
+targetType = "runtime-device"
+
+[input]
+home_button = "/dev/input/event0"
+
+[display]
+default_width = 1280
+default_height = 720
+refresh_rate = 60
+
+[capabilities]
+"input.basic" = true
+"display.info" = true

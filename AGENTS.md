@@ -22,7 +22,10 @@ built with Buildroot by `playos-refdistro`.
    brightness, vendor buttons, refresh modes and other optional hardware.
 6. **Profiles are metadata today.** Device profiles are not yet read by the
    runtime or image build; update the profile and the runtime-wiring status
-   separately. The RFC-0006 JSON schema is still pending in `playos-spec`.
+   separately. The v1 contract is `playos-spec/src/device-profiles.md` and
+   `playos-spec/schemas/device-profile-v1.json` (Sprint 86); build-time export
+   (S87), runtime loader (S88) and consumer migration (S89) are separate
+   increments. Validate profiles with `python3 tools/validate-device-profiles.py`.
 7. **Reproducible evidence.** Record image version/tag, kernel/Mesa/firmware
    versions and validation results.
 8. **No secrets or personal paths.**

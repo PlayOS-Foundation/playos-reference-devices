@@ -1,5 +1,8 @@
 # PlayOS device profile — Generic Desktop / VM.
 # Keyboard+mouse baseline. No controller, no battery, no touch.
+# v1 contract: playos-spec/src/device-profiles.md; schema device-profile-v1.json
+
+schema_version = 1
 
 [device]
 id = "generic-desktop"

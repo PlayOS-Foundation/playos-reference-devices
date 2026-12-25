@@ -1,0 +1,36 @@
+name: device-profiles
+
+on:
+  push:
+    paths:
+      - "*/device-profile.toml"
+      - "tools/validate-device-profiles.py"
+      - "fixtures/**"
+      - ".github/workflows/device-profiles.yml"
+  pull_request:
+    paths:
+      - "*/device-profile.toml"
+      - "tools/validate-device-profiles.py"
+      - "fixtures/**"
+      - ".github/workflows/device-profiles.yml"
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkout playos-spec schema
+        uses: actions/checkout@v4
+        with:
+          repository: PlayOS-Foundation/playos-spec
+          path: playos-spec
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install validator dependency
+        run: python3 -m pip install --quiet jsonschema
+      - name: Validate all device profiles
+        run: python3 tools/validate-device-profiles.py --schema playos-spec/schemas/device-profile-v1.json
+      - name: Validator self-test (valid + invalid fixtures)
+        run: python3 tools/validate-device-profiles.py --schema playos-spec/schemas/device-profile-v1.json --self-test

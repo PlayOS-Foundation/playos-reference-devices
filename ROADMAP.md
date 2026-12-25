@@ -8,11 +8,11 @@ evidence. The OS image is built by `playos-refdistro` (Buildroot).
 | Item | Status |
 |---|---|
 | Buildroot dev + production targets (`playos-refdistro`) | ✅ |
-| Device profile metadata (`device-profile.toml`) | ✅ |
+| Device profile metadata (`device-profile.toml`, v1 validated) | ✅ |
 | Dev companion loop (deploy/bench/profile/screenshot) | ✅ |
 | Compositor DRM/KMS + Raylib shell + games on device | ✅ validated |
-| Profile deployed to image and read at runtime | ⬜ not wired |
-| RFC-0006 JSON schema in `playos-spec/schemas/` | ⬜ pending |
+| Profile deployed to image and read at runtime | ⬜ not wired (S87–S89) |
+| Device-profile v1 contract/schema in `playos-spec` | ✅ (`src/device-profiles.md`, `schemas/device-profile-v1.json`) |
 
 Legacy Alpine netboot notes remain under `rog-ally/alpine/` for history only.
 
@@ -34,6 +34,9 @@ Legacy Alpine netboot notes remain under `rog-ally/alpine/` for history only.
 
 ## Profile format
 
-Device profiles follow RFC-0006 (TOML, `[device]` / `[input]` / `[display]` /
-`[capabilities]`). The schema `playos-spec/schemas/device-profile.schema.json`
-is still to be added to `playos-spec`.
+Device profiles follow the v1 contract in `playos-spec/src/device-profiles.md`
+(TOML `schema_version = 1`, `[device]` / `[input]` / `[display]` /
+`[capabilities]`), validated against
+`playos-spec/schemas/device-profile-v1.json` by
+`python3 tools/validate-device-profiles.py`. Build export and runtime wiring
+are Sprints 87–89.

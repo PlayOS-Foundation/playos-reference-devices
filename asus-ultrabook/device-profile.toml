@@ -1,5 +1,8 @@
 # PlayOS device profile — ASUS Ultrabook (NVIDIA dGPU).
 # Reference laptop profile for NVIDIA Optimus/hybrid graphics devices.
+# v1 contract: playos-spec/src/device-profiles.md; schema device-profile-v1.json
+
+schema_version = 1
 
 [device]
 id = "asus-ultrabook"

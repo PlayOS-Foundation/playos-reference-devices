@@ -1,0 +1,55 @@
+schema_version = 1
+
+[device]
+id = "fixture-full"
+name = "Fixture Full"
+targetType = "desktop-vm"
+
+[input]
+built_in_controls = "gamepad0"
+home_button = "asus_armoury"
+quick_settings_button = "asus_command_center"
+volume_up = "KEY_VOLUMEUP"
+volume_down = "KEY_VOLUMEDOWN"
+keyboard = "keyboard0"
+mouse = "mouse0"
+touchpad = "touchpad0"
+touchscreen = "touch0"
+dpad_up = "BTN_DPAD_UP"
+dpad_down = "BTN_DPAD_DOWN"
+dpad_left = "BTN_DPAD_LEFT"
+dpad_right = "BTN_DPAD_RIGHT"
+button_a = "BTN_SOUTH"
+button_b = "BTN_EAST"
+button_x = "BTN_WEST"
+button_y = "BTN_NORTH"
+left_stick_x = "ABS_X"
+left_stick_y = "ABS_Y"
+right_stick_x = "ABS_RX"
+right_stick_y = "ABS_RY"
+left_trigger = "ABS_BRAKE"
+right_trigger = "ABS_GAS"
+start = "BTN_START"
+select = "BTN_SELECT"
+
+[display]
+default_width = 1920
+default_height = 1080
+refresh_rate = 120
+
+[capabilities]
+"input.basic" = true
+"input.touch" = true
+"input.keyboard" = true
+"input.touchpad" = true
+"input.mouse" = true
+"display.info" = true
+"display.brightness" = true
+"display.panel_overdrive" = true
+"power.battery" = true
+"power.firmware_profile" = true
+"power.suspend_s0i3" = true
+"power.battery_limit" = true
+"power.tdp" = true
+"wireless.bluetooth" = true
+"system.overlay" = true

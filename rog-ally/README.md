@@ -27,7 +27,8 @@ For on-device iteration use the dev companion in `playos-tools/tools/playos-dev`
 defaults, capabilities such as `input.touch`, `display.brightness`,
 `power.battery`, `system.overlay`). It is operational/porting metadata today —
 the runtime probes these capabilities dynamically and does not read the TOML
-yet. The RFC-0006 JSON schema is pending in `playos-spec/schemas/`.
+yet. The v1 contract is `playos-spec/src/device-profiles.md` with schema
+`playos-spec/schemas/device-profile-v1.json`; runtime/build wiring is S87–S89.
 
 ## Validation gates
 

@@ -1,6 +1,9 @@
 # PlayOS device profile — ASUS ROG Ally (reference runtime device).
 # Mirrors the spec: 12-device-model-and-porting/12-rog-ally-reference.md
-# RFC-0006 format; JSON schema (playos-spec/schemas/device-profile.schema.json) is pending.
+# RFC-0006 format; v1 contract: playos-spec/src/device-profiles.md
+# JSON schema: playos-spec/schemas/device-profile-v1.json (metadata only; runtime/build wiring is S87-S89).
+
+schema_version = 1
 
 [device]
 id = "rog-ally"

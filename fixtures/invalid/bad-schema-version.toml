@@ -1,0 +1,17 @@
+schema_version = 2
+
+[device]
+id = "fixture-v2"
+name = "Fixture V2"
+targetType = "runtime-device"
+
+[input]
+
+[display]
+default_width = 1280
+default_height = 720
+refresh_rate = 60
+
+[capabilities]
+"input.basic" = true
+"display.info" = true
