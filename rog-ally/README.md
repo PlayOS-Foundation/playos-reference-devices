@@ -25,10 +25,15 @@ For on-device iteration use the dev companion in `playos-tools/tools/playos-dev`
 
 `device-profile.toml` declares the hardware contract (input nodes, display
 defaults, capabilities such as `input.touch`, `display.brightness`,
-`power.battery`, `system.overlay`). It is operational/porting metadata today —
-the runtime probes these capabilities dynamically and does not read the TOML
-yet. The v1 contract is `playos-spec/src/device-profiles.md` with schema
-`playos-spec/schemas/device-profile-v1.json`; runtime/build wiring is S87–S89.
+`power.battery`, `system.overlay`). The v1 contract is
+`playos-spec/src/device-profiles.md` with schema
+`playos-spec/schemas/device-profile-v1.json`.
+
+- **S87 (done):** the Ally images build with `BR2_PLAYOS_DEVICE_PROFILE="rog-ally"`
+  and install the normalized `/usr/share/playos/device-profile.json` plus its
+  `.sha256` sidecar.
+- **S88–S89 (pending):** the runtime loader/public API and consumer migration
+  are not wired yet; runtime hardware probing still drives current behavior.
 
 ## Validation gates
 
@@ -37,7 +42,37 @@ yet. The v1 contract is `playos-spec/src/device-profiles.md` with schema
 - [x] Controller, touch and OSK input paths
 - [x] Game launch/return, storage/per-user profiles, A/B updates
 - [x] Dev companion deploy/profile/bench/screenshot loop
-- [ ] Device profile consumed at runtime (`/etc/playos/device-profiles/`)
+- [x] Device profile exported at build time (`/usr/share/playos/device-profile.json`, S87)
+- [ ] Device profile consumed at runtime (S88/S89)
+
+## Firmware power and ASUS sysfs (Sprint 96)
+
+The Ally kernel enables the mainline 7.4 ASUS WMI stack:
+`CONFIG_HOTPLUG_PCI=y`, `CONFIG_ASUS_WMI=y`, `CONFIG_ASUS_NB_WMI=y`,
+`CONFIG_ASUS_ARMOURY=y`, with `CONFIG_ASUS_WMI_DEPRECATED_ATTRS` explicitly off
+(`CONFIG_SENSORS_ASUS_EC` stays off — desktop-motherboard driver).
+
+Expected sysfs contract (verify on device after the S96 image update):
+
+- `/sys/firmware/acpi/platform_profile_choices` — `quiet balanced performance`
+  (only if the Ally firmware exposes `throttle_thermal_policy_dev`).
+- `/sys/firmware/acpi/platform_profile` — active firmware thermal policy.
+  PlayOS maps Power Save → `quiet`, Balanced → `balanced`, Performance →
+  `performance`; `playos-init` writes it best-effort alongside CPU EPP and logs
+  `platform_profile=applied|absent|write_failed`. `libplayos` reads it first
+  and falls back to EPP when absent/unknown.
+- `/sys/class/firmware-attributes/asus-armoury/attributes/` — Armoury surface
+  (S98 inventory target): `ppt_pl1_spl`, `ppt_pl2_sppt`, `ppt_pl3_fppt`
+  (with `*_min`/`*_default`/`*_max`), `mcu_powersave`, `panel_overdrive`,
+  `charge_mode`/battery limit where exposed.
+- Battery charge limit (if exposed by `asus-wmi`):
+  `/sys/class/power_supply/BAT0/charge_control_end_threshold` or the
+  `asus-wmi` device attribute — inventory first, do not assume a path.
+- `dmesg` — `asus-wmi`/`asus-armoury` probe lines and the `hid-asus` Ally MCU
+  firmware version check (>=319 on Ally 1, >=313 on Ally X).
+
+If the firmware does not expose `platform_profile`, PlayOS keeps the EPP-only
+path and records the evidence in the Sprint 96 Result; no file is fabricated.
 
 ## Legacy Alpine kit
 
