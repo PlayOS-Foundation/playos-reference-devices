@@ -78,6 +78,22 @@ Expected sysfs contract (verify on device after the S96 image update):
 If the firmware does not expose `platform_profile`, PlayOS keeps the EPP-only
 path and records the evidence in the Sprint 96 Result; no file is fabricated.
 
+## DRM panic diagnostics (Sprint 100)
+
+The Ally kernel enables `CONFIG_DRM_PANIC=y` with `CONFIG_DRM_PANIC_SCREEN="kmsg"` and the
+Hi-DPI `FONT_TER16x32` font (plus `FONTS`, `FONT_8x8`, `FONT_8x16`). On a kernel panic while
+AMDGPU owns the display, the last kernel panic lines are drawn on the built-in 1080p panel
+(local only; `drm.panic_screen=user|kmsg` can override the formatter at boot). `DEBUG_FS`,
+`MAGIC_SYSRQ` and `DRM_PANIC_DEBUG` stay off in committed configs.
+
+Safe proof procedure (scratch kernel, never committed): append `CONFIG_DEBUG_FS=y`,
+`CONFIG_DRM_PANIC_DEBUG=y`, `CONFIG_MAGIC_SYSRQ=y` and `panic=30` to the cmdline, build with
+`FORCE=1 scripts/build-install-kernel.sh ally`, apply a bundle with the scratch boot payload to
+the inactive slot, then either write `1` to `/sys/kernel/debug/dri/0/drm_panic_plane_3` (safe
+render of the active primary plane) or `echo c > /proc/sysrq-trigger` (real panic; device
+reboots after 30 s). Restore the normal bundle afterwards. Device screenshots capture the
+shell's own frame, not the DRM scanout plane, so a panel photo is needed for visual proof.
+
 ## Legacy Alpine kit
 
 `alpine/`, `packages.x86_64`, `setup.sh`, `build.sh` and `session/` are from an
