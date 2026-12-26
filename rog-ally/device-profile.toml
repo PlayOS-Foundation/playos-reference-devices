@@ -36,4 +36,7 @@ refresh_rate = 120
 "display.info" = true
 "display.brightness" = true
 "power.battery" = true
+"power.battery_limit" = true
+"power.tdp" = true
+"display.panel_overdrive" = true
 "system.overlay" = true

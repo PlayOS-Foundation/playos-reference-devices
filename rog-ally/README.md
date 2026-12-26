@@ -25,7 +25,8 @@ For on-device iteration use the dev companion in `playos-tools/tools/playos-dev`
 
 `device-profile.toml` declares the hardware contract (input nodes, display
 defaults, capabilities such as `input.touch`, `display.brightness`,
-`power.battery`, `system.overlay`). The v1 contract is
+`power.battery`, `power.battery_limit`, `power.tdp`,
+`display.panel_overdrive`, `system.overlay`). The v1 contract is
 `playos-spec/src/device-profiles.md` with schema
 `playos-spec/schemas/device-profile-v1.json`.
 
@@ -62,12 +63,15 @@ Expected sysfs contract (verify on device after the S96 image update):
   `platform_profile=applied|absent|write_failed`. `libplayos` reads it first
   and falls back to EPP when absent/unknown.
 - `/sys/class/firmware-attributes/asus-armoury/attributes/` — Armoury surface
-  (S98 inventory target): `ppt_pl1_spl`, `ppt_pl2_sppt`, `ppt_pl3_fppt`
-  (with `*_min`/`*_default`/`*_max`), `mcu_powersave`, `panel_overdrive`,
-  `charge_mode`/battery limit where exposed.
-- Battery charge limit (if exposed by `asus-wmi`):
-  `/sys/class/power_supply/BAT0/charge_control_end_threshold` or the
-  `asus-wmi` device attribute — inventory first, do not assume a path.
+  (S98 inventory verified 2026-12-26): `ppt_pl1_spl`, `ppt_pl2_sppt`,
+  `ppt_pl3_fppt` (with `*_min`/`*_default`/`*_max`), `mcu_powersave`,
+  `charge_mode` and `boot_sound`/`dgpu_disable`; `panel_overdrive` is **absent**
+  on this Ally firmware (so the Settings row stays hidden). AC PPT values are
+  `7/30/30`, `15/43/43`, `15/53/53`; the DC kernel table is min `7/15/15`,
+  default `15/20/25`, max `25/30/35`.
+- Battery charge limit: `/sys/class/power_supply/BAT0/charge_control_end_threshold`
+  is present (`0644 root`, reads `100`); discover the battery node with the
+  attribute at runtime rather than assuming `BAT0`.
 - `dmesg` — `asus-wmi`/`asus-armoury` probe lines and the `hid-asus` Ally MCU
   firmware version check (>=319 on Ally 1, >=313 on Ally X).
 
