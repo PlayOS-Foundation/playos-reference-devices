@@ -41,3 +41,5 @@ refresh_rate = 120
 "display.panel_overdrive" = true
 "wireless.bluetooth" = true
 "system.overlay" = true
+"input.haptics" = true
+"input.hotplug" = true

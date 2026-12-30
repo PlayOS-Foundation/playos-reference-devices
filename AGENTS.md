@@ -20,12 +20,13 @@ built with Buildroot by `playos-refdistro`.
 4. **One device folder per device.**
 5. **Capabilities, not assumptions.** Profiles declare touch, battery,
    brightness, vendor buttons, refresh modes and other optional hardware.
-6. **Profiles are metadata today.** Device profiles are not yet read by the
-   runtime or image build; update the profile and the runtime-wiring status
-   separately. The v1 contract is `playos-spec/src/device-profiles.md` and
-   `playos-spec/schemas/device-profile-v1.json` (Sprint 86); build-time export
-   (S87), runtime loader (S88) and consumer migration (S89) are separate
-   increments. Validate profiles with `python3 tools/validate-device-profiles.py`.
+6. **Profiles are runtime metadata (S87–S89 wired).** Profiles are exported at
+   build time (`/usr/share/playos/device-profile.json`) and consumed by
+   `libplayos` and the S89 consumers; capability additions (S124: `input.haptics`,
+   `input.hotplug`, `input.gyro`) must stay in schema/exporter lockstep. The v1
+   contract is `playos-spec/src/device-profiles.md` and
+   `playos-spec/schemas/device-profile-v1.json`. Validate profiles with
+   `python3 tools/validate-device-profiles.py`.
 7. **Reproducible evidence.** Record image version/tag, kernel/Mesa/firmware
    versions and validation results.
 8. **No secrets or personal paths.**

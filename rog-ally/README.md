@@ -26,15 +26,19 @@ For on-device iteration use the dev companion in `playos-tools/tools/playos-dev`
 `device-profile.toml` declares the hardware contract (input nodes, display
 defaults, capabilities such as `input.touch`, `display.brightness`,
 `power.battery`, `power.battery_limit`, `power.tdp`,
-`display.panel_overdrive`, `system.overlay`). The v1 contract is
+`display.panel_overdrive`, `system.overlay`, and S124 `input.haptics`/
+`input.hotplug`). The v1 contract is
 `playos-spec/src/device-profiles.md` with schema
 `playos-spec/schemas/device-profile-v1.json`.
 
 - **S87 (done):** the Ally images build with `BR2_PLAYOS_DEVICE_PROFILE="rog-ally"`
   and install the normalized `/usr/share/playos/device-profile.json` plus its
   `.sha256` sidecar.
-- **S88–S89 (pending):** the runtime loader/public API and consumer migration
-  are not wired yet; runtime hardware probing still drives current behavior.
+- **S88–S89 (done):** `libplayos` loads the profile and probes capabilities at
+  runtime (`playos_device_*`); compositor, shell, overlay and libplayos
+  reserved-button/volume mapping consume it with built-in Xbox/ASUS fallbacks.
+  S124 adds `input.haptics`/`input.hotplug` probes (`input.gyro` stays
+  declared/reserved with no API).
 
 ## Validation gates
 
@@ -44,7 +48,7 @@ defaults, capabilities such as `input.touch`, `display.brightness`,
 - [x] Game launch/return, storage/per-user profiles, A/B updates
 - [x] Dev companion deploy/profile/bench/screenshot loop
 - [x] Device profile exported at build time (`/usr/share/playos/device-profile.json`, S87)
-- [ ] Device profile consumed at runtime (S88/S89)
+- [x] Device profile consumed at runtime (S88/S89)
 
 ## Firmware power and ASUS sysfs (Sprint 96)
 
