@@ -2,6 +2,10 @@
 # Mirrors the spec: 12-device-model-and-porting/12-rog-ally-reference.md
 # RFC-0006 format; v1 contract: playos-spec/src/device-profiles.md
 # JSON schema: playos-spec/schemas/device-profile-v1.json (metadata only; runtime/build wiring is S87-S89).
+# Removable microSD (Sprint 140): Genesys Logic GL9755 PCI SD host controller
+# (17a0:9755) driven by sdhci-pci once CONFIG_MMC/SDHCI_PCI are set. Card state is
+# dynamic and reported by playos-init through QueryStatus.removable, so no
+# capability id is declared — see rog-ally/README.md.
 
 schema_version = 1
 

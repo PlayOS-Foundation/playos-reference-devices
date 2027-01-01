@@ -82,6 +82,34 @@ Expected sysfs contract (verify on device after the S96 image update):
 If the firmware does not expose `platform_profile`, PlayOS keeps the EPP-only
 path and records the evidence in the Sprint 96 Result; no file is fabricated.
 
+## Removable microSD card (Sprint 140)
+
+The Ally microSD slot is a **Genesys Logic GL9755** PCIe SD host controller
+(`0000:07:00.0`, vendor `0x17a0`, device `0x9755`, class `0x080501`). Kernel 7.4's
+`sdhci-pci` already carries `SDHCI_PCI_DEVICE(GLI, 9755, gl9755)` plus the generic
+`SYSTEM_SDHCI` class match; the Ally kernel config enables `CONFIG_MMC`,
+`CONFIG_MMC_BLOCK`, `CONFIG_MMC_SDHCI`, `CONFIG_MMC_SDHCI_PCI` and `CONFIG_EXFAT_FS`
+(all `=y`, modules are off). Before Sprint 140 the whole subsystem was absent, so the
+controller enumerated with no driver and there was no `/sys/class/mmc_host` or
+`/dev/mmcblk*`.
+
+- **Mount contract:** `playos-init` mounts an inserted card read-only at
+  `/run/media/sdcard` (vfat, exFAT or ext4; see `playos-spec/src/architecture.md` §12).
+  The card node is `/dev/mmcblk0` (first partition `/dev/mmcblk0p1` when partitioned).
+  MMC block devices never set `GENHD_FL_REMOVABLE`, so
+  `/sys/block/mmcblk0/removable` reads `0` — presence of the node is the card-present
+  signal.
+- **State:** `QueryStatus.removable` (`empty`/`mounted`/`ejected`/`unsupported`/`error`),
+  `EjectRemovable`, `RemovableStorageChanged` (`playos-spec/src/runtime-ipc.md`).
+  Settings → Storage & Saves (`SCREEN_STORAGE`) shows the card and Safe eject.
+- **Games:** read-only Landlock rule on `/run/media/sdcard` and
+  `playos_storage_get_removable_path()` (libplayos 0.13.0). No capability id is
+  declared in `device-profile.toml`: card state is dynamic, not a static capability.
+- **Failure symptoms:** `07:00.0` with `driver=` empty means the kernel did not carry
+  the MMC symbols (rebuild the kernel / `<pkg>-rebuild`); a card that is present but
+  `unsupported` is a filesystem PlayOS does not mount (NTFS and unknown formats are
+  rejected; PlayOS never writes or fsck's a card).
+
 ## DRM panic diagnostics (Sprint 100)
 
 The Ally kernel enables `CONFIG_DRM_PANIC=y` with `CONFIG_DRM_PANIC_SCREEN="kmsg"` and the
