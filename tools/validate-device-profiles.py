@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Validate PlayOS device-profile.toml files against the v1 schema (Sprint 86).
 
 Usage:

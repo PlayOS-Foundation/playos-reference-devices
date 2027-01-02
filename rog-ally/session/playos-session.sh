@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # playos-session.sh — launch the PlayOS compositor with the shell as its client.
 #
 # Run this from a TTY (Ctrl+Alt+F3), not from inside an existing graphical

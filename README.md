@@ -64,3 +64,7 @@ for the OS and [`playos-tools`](https://github.com/PlayOS-Foundation/playos-tool
 for the SDK/dev companion (`playos-dev`). The `rog-ally/alpine/` directory and
 the Alpine `setup.sh`/`packages.x86_64` kit are retained only as historical
 reference for an earlier development-host bring-up path; do not extend them.
+
+## License
+
+Licensed under **CC BY 4.0** — see [`LICENSE`](LICENSE): for docs; device profiles, fixtures and scripts are MIT (`LICENSE-CODE`).

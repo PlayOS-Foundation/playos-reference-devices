@@ -1,3 +1,5 @@
+> **License:** see [`README.md`](README.md) `## License`, `LICENSE` and `NOTICE`/`THIRD_PARTY_NOTICES.md`.
+
 # AGENTS.md — playos-reference-devices
 
 **FIRST:** read [`gen-context.md`](gen-context.md) for the current platform context.

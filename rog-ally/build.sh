@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # build.sh — build the PlayOS components needed for the ROG Ally slice:
 # the runtime (with the wlroots compositor) and the shell. Assumes the
 # playos-* repos are checked out as siblings under PLAYOS_ROOT.
